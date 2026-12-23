@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#241d31"><title>Cyber Love · پسرک و پرنسس کوچولو</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#392b46,#181522 70%);color:#f8e8d9;font-family:Tahoma,Arial,sans-serif;min-height:100vh}main{max-width:1100px;margin:auto;padding:20px 18px}header,.hud{display:flex;align-items:center;justify-content:space-between;gap:8px}header{direction:ltr;margin:4px 0 14px}.brand{font-weight:bold;letter-spacing:3px;color:#ffd3a9}.chapter,small{font-size:11px;letter-spacing:2px;color:#d4a9bc}#stage{position:relative;overflow:hidden;border:2px solid #9a7487;border-radius:16px;box-shadow:0 12px 50px #100c17;aspect-ratio:16/9;background:#668b68}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.veil{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#2117299c,#31223844)}[hidden]{display:none!important}.panel{width:min(390px,85%);max-height:96%;overflow:auto;background:#271e32ed;border:1px solid #d5a1a8;border-radius:14px;padding:clamp(10px,2.4vw,28px);text-align:center;box-shadow:0 8px 24px #22172666}.panel h1{font:clamp(30px,6vw,70px)/1 Georgia,serif;color:#ffdbad;margin:12px 0 4px;direction:ltr}.panel h2{color:#ffd2af;margin:8px}.panel p{line-height:1.6;margin:6px 0}.panel small{direction:ltr;display:block;font-size:clamp(7px,1.1vw,11px)}.ornament{color:#d49bad;margin:5px}.panel button{display:block;width:100%;margin-top:7px}button{font:inherit;color:#fce8dd;background:#3c3047;border:1px solid #87687d;border-radius:9px;padding:9px 16px;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid #ffdcab}button:disabled{opacity:.42;cursor:default}.primary{background:#a95372;border-color:#efacb4;color:white}.hud{margin:12px 0;color:#ffcfb3}.hud button{font-size:14px;padding:7px 12px}.hint{text-align:center;color:#b9a8bd;font-size:13px}#dialog{position:absolute;bottom:3%;left:3%;right:3%;background:#281e32f5;border:2px solid #e0a7aa;border-radius:12px;padding:12px 18px;box-shadow:0 6px 20px #21162c77}#dialog strong{color:#ffcca3}#dialog p{margin:6px 0;line-height:1.7}#next{float:left}.bigflower{font-size:60px;color:#f4c18c}#touch{display:none;direction:ltr;justify-content:space-between;align-items:center;margin:14px 0;touch-action:none;user-select:none}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0;touch-action:none}.pad .up{grid-column:2}.pad button:nth-child(2){grid-column:1}#action{height:58px;min-width:76px;touch-action:manipulation}@media(pointer:coarse){#touch{display:flex}.hint{display:none}}@media(max-width:600px){main{padding:10px 8px}.chapter{font-size:8px;letter-spacing:1px}.brand{font-size:13px;letter-spacing:1px}#stage{border-radius:10px}.panel{padding:8px 14px}.panel h1{margin:4px 0}.panel p{font-size:13px;margin:2px}.panel button{padding:5px;margin-top:4px;font-size:13px}.ornament{margin:1px}#dialog{padding:6px 10px;font-size:13px}#dialog p{margin:3px}#next{padding:5px 10px}.hud{font-size:13px}} 
+
+#checklist{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0 10px;direction:ltr}
+.flowerSlot{color:#8d788b;border:1px solid #735b72;border-radius:5px;width:25px;height:25px;text-align:center;line-height:23px}
+.flowerSlot.picked{color:#ffcf91;background:#61465d;border-color:#ffc39b}
+#choiceArea{position:relative;height:130px;direction:ltr}
+#yes{position:absolute;top:4%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#no{position:absolute;left:50%;top:72%;transform:none;max-width:100%;font-size:13px;padding:7px;white-space:normal}
+#choiceArea #no{left:50%;transform:translateX(-50%)}
+#choiceArea #no[style*="px"]{transform:none}
+@media(max-width:600px){
+main{padding:8px 6px}
+#touch{display:flex}
+#stage{aspect-ratio:4/3}
+#world{object-fit:contain}
+#dialog{z-index:2}
+.pad{grid-template-columns:repeat(3,52px)}
+.pad button{height:48px}
+}
+
+#choiceArea #no{transform:none;direction:rtl}
+#choiceArea #yes{z-index:1}
+#choiceArea #no{z-index:2}
+
+
+#ending{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:linear-gradient(0deg,#241b3266,transparent 55%)}
+#ending .endcard{align-self:end;margin-bottom:3%;text-align:center;color:#ffe1bd;text-shadow:2px 2px #38263b;font-weight:bold;letter-spacing:1px}
+#ending small{display:block;direction:ltr;color:#ffd0b5;margin-top:4px}
+#action.hugAction{min-width:150px}
+</style></head>
+<body><main><header><span class="brand">✦ CYBER LOVE</span><span class="chapter">CHAPTER 01 · THE MEADOW</span></header>
+<div id="checklist" hidden aria-label="چک‌لیست گل‌ها"><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span><span class="flowerSlot">✿</span></div><div id="stage"><canvas id="world" width="800" height="450" aria-label="دشت بابونه"></canvas>
+<div id="menu" class="veil"><div class="panel"><small>✦ &nbsp; A PIXEL LOVE ADVENTURE &nbsp; ✦</small><h1 id="gameTitle">Cyber Love</h1><p>پسرک و پرنسس کوچولو</p><div class="ornament">─── ✧ ───</div><button id="new" class="primary">شروع داستان</button><button id="resume">ادامه داستان</button><button id="help">راهنمای بازی</button></div></div>
+<div id="helpbox" class="veil" hidden><div class="panel"><h2>راهنمای بازی</h2><p>با کلیدهای WASD یا جهت‌ها حرکت کن. برای صحبت و برداشتن گل، E را بزن.</p><p>در گوشی از دکمه‌های جهت و تعامل استفاده کن. پیشرفت خودکار ذخیره می‌شود.</p><button id="closeHelp">بازگشت</button></div></div>
+<div id="dialog" hidden><strong id="speaker"></strong><p id="line"></p><button id="next" class="primary">ادامه ◂</button></div>
+<div id="choice" class="veil" hidden><div class="panel"><h2>منو می‌بخشی؟</h2><div id="choiceArea"><button id="yes" class="primary">آره می‌بخشم</button><button id="no">نه نمی‌بخشم</button></div></div></div><div id="ending" hidden><div class="endcard">پایان فصل اول<small>✦ CHAPTER 01 COMPLETE ✦</small></div></div><div id="memory" class="veil" hidden><div class="panel"><small>✦ MEMORY UNLOCKED ✦</small><h2>خاطره‌ی دسته‌گل</h2><div class="bigflower">❀</div><p>دشت بابونه · فصل اول</p><button id="closeMemory">بازگشت</button></div></div>
+</div>
+<div class="hud"><span id="objective">فصل اول · دشت بابونه</span><div><button id="hug" class="primary" hidden>بغل کردن پسرک ♡</button><button id="album">خاطره</button> <button id="pause">منو</button></div></div>
+<div id="touch"><div class="pad"><button data-dir="up" class="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><button id="action" class="primary">تعامل</button></div>
+<p class="hint">WASD / ↑↓←→ &nbsp; حرکت &nbsp; · &nbsp; E تعامل &nbsp; · &nbsp; Enter ادامه</p></main><script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('world'), ctx=canvas.getContext('2d');
+ctx.imageSmoothingEnabled=false;
+const W=1200,H=720,VW=800,VH=450, saveKey='cyber-love-gift-chapter1-restored';
+const npc={x:600,y:290}, flowers=[{x:340,y:240},{x:850,y:220},{x:870,y:530},{x:260,y:310},{x:160,y:260},{x:320,y:510},{x:510,y:380},{x:490,y:210},{x:700,y:190},{x:930,y:300},{x:1030,y:420},{x:960,y:540},{x:670,y:550},{x:530,y:570},{x:180,y:550},{x:790,y:380},{x:1090,y:360}];
+const trees=[{x:90,y:120},{x:200,y:160},{x:430,y:110},{x:760,y:110},{x:1040,y:140},{x:1120,y:270},{x:110,y:470},{x:220,y:610},{x:420,y:630},{x:1050,y:610},{x:1140,y:460}];
+const stones=[{x:300,y:410},{x:760,y:610},{x:1000,y:350}];
+let sceneDark=false, sceneTurn=false, bouquet=false, sceneDone=null;
+let mode='menu',state,keys=new Set(),dialog=[],after=null,face='down',moving=false,clock=0,last=0,saveClock=0,cam={x:0,y:0};
+const fresh=()=>({v:1,x:600,y:530,quest:0,collected:[],memory:false,princess:false,hugged:false});
+function load(){try{const s=JSON.parse(localStorage.getItem(saveKey));if(s&&s.v===1&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&s.x>=20&&s.x<=W-20&&s.y>=40&&s.y<=H-20&&[0,1,2].includes(s.quest)&&Array.isArray(s.collected)&&s.collected.every(i=>Number.isInteger(i)&&i>=0&&i<flowers.length)&&new Set(s.collected).size===s.collected.length&&typeof s.memory==='boolean')return s}catch{}return null}
+function save(){try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{$('objective').textContent='ذخیره محلی در دسترس نیست'}}
+function hud(){$('hug').hidden=!(state.princess&&state.quest===2&&!state.hugged&&mode==='play');$('action').textContent=state.princess&&state.quest===2&&!state.hugged?'بغل کردن ♡':'تعامل';$('gameTitle').textContent=state.princess?'ستایشم و پسرک':'Cyber Love';document.querySelectorAll('.flowerSlot').forEach((el,i)=>el.classList.toggle('picked',state.collected.includes(i)));$('checklist').hidden=state.quest!==1;$('objective').textContent=state.quest===0?'با پرنسس کوچولو صحبت کن':state.quest===1?`گل‌های جمع‌شده: ${state.collected.length} از ۱۷`:'خاطره‌ی دسته‌گل باز شد ✦';$('album').disabled=!state.memory}
+function menu(){$('hug').hidden=true;$('ending').hidden=true;if(mode==='play'||mode==='ending')save();$('choice').hidden=true;mode='menu';keys.clear();dialog=[];$('dialog').hidden=true;$('memory').hidden=true;$('helpbox').hidden=true;$('menu').hidden=false;$('gameTitle').textContent=load()?.princess?'ستایشم و پسرک':'Cyber Love';$('resume').disabled=!load();$('objective').textContent='فصل اول · دشت بابونه';$('checklist').hidden=true;$('album').disabled=!load()?.memory}
+function start(s){$('ending').hidden=true;hugStart=0;sceneDark=false;sceneTurn=false;bouquet=false;state=s;mode='play';keys.clear();$('menu').hidden=true;$('choice').hidden=true;$('memory').hidden=true;$('dialog').hidden=true;face='down';camera(true);if(state.hugged){hugStart=clock;mode='ending';$('ending').hidden=false;}hud();save()}
+function speak(lines,cb){dialog=lines.slice();after=cb||null;mode='dialog';keys.clear();showLine()}
+function showLine(){if(!dialog.length){$('dialog').hidden=true;mode='play';const f=after;after=null;if(f)f();hud();save();return}const [who,line,effect]=dialog[0];if(effect)effect();$('speaker').textContent=who;$('line').textContent=line;$('dialog').hidden=false}
+function advance(){if(mode==='dialog'){dialog.shift();showLine()}}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function target(){if(dist(state,npc)<64)return 'npc';if(state.quest===1){const i=flowers.findIndex((f,i)=>!state.collected.includes(i)&&dist(state,f)<46);if(i>=0)return i}return null}
+function interact(){if(mode==='play'&&state.princess&&state.quest===2&&!state.hugged){beginHug();return;}if(mode==='dialog'){advance();return}if(mode!=='play')return;const t=target();if(t==='npc'){
+if(state.quest===0)firstScene();
+else if(state.quest===1&&state.collected.length===flowers.length)speak([
+['پسرک','زندگی مننن'],['پرنسس کوچولو','هوم... نه، من زندگیت نیستم. برو اون‌ور.'],
+['پسرک','زندگیم، من جایی نمیرمم. پرنسس منییی!'],['پرنسس کوچولو','نیستم!'],
+['پسرک','حالا فعلاً یه هدیه کوچولو دارم برات، برای تو...',()=>{bouquet=true;sceneDark=false}],
+['پسرک','منو می‌بخشی پرنسس من؟'],['پرنسس کوچولو','خب.....']
+],()=>{mode='choice';keys.clear();$('choice').hidden=false;noCount=0;resetNo()});
+else speak([[state.princess?'پسرک':'پرنسس کوچولو',state.quest===2?'  ستایش قشنگم میدونم ناراحتت کردم ببخشید نمیخوام تورو از دست بدم تو با ارزش ترین تیکه وجودمی بیا دوباره اون چشمای قشنگت رو به من بده نمیتونم هیچ جوره ازت بگذرم بزار این بازی گوگولی که چند روز روش کار میکردم رو کامل کنم ازت معذرت میخوام و دوست دارم عشق من ':' بروووو نمیخوام ببنمتتتتت ناراحتم از دستت ']]);
+}else if(typeof t==='number'){state.collected.push(t);hud();save()}}
+function firstScene(){speak([
+['پرنسس کوچولو','هوم؟'],['پسرک','پرنسس من چطوره؟'],
+['پرنسس کوچولو','من پرنسست نیستم.',()=>{sceneTurn=true}],
+['پسرک','ای خداااا، پرنسسم برگردد!'],
+['پسرک','من باید بتونم خورشیدم رو ببینم که زندگیم قشنگ باشه.',()=>{sceneDark=true}],
+['پسرک','شوکولات منننن...',()=>{face='up'}],
+['پرنسس کوچولو','بهم دست نزنن، خوشم نمیاد!'],
+['پسرک','خب باشه، بذار الان میام.'],['پرنسس کوچولو','به من چه، نیا اصلاً!'],
+['پسرک','ای خدااااا، صبر کن نفس من...'],
+['پسرک','بذار براش گل بچینم، شاید راحت‌تر بتونم از دلش در بیارمم.']
+],()=>{state.quest=1;sceneTurn=true;sceneDark=false;});}
+function walkToPrincess(){mode='walkscene';keys.clear();sceneDone=firstScene;}
+let noCount=0;
+const noTexts=['نه نمی‌بخشم','ناعــا','مطمئنی؟','خیر','آره برعکس','نمی‌شه ببخشمت','نه','ول نمی‌کنم','می‌بخشیم؟','آره؟','نه؟','این گزینه کار نمی‌کنه','عوض می‌شه','نزنششش','دردش اومد','اون یکی رو بزن'];
+function resetNo(){const b=$('no');b.textContent=noTexts[0];b.style.left='0px';b.style.top='65%';}
+$('no').onclick=()=>{noCount++;const b=$('no'),area=$('choiceArea');b.textContent=noTexts[noCount%noTexts.length];const maxX=Math.max(0,area.clientWidth-b.offsetWidth),maxY=Math.max(0,area.clientHeight-b.offsetHeight);b.style.left=((noCount*73+17)%(maxX+1))+'px';b.style.top=(Math.floor(maxY*.55)+(noCount*47+13)%(Math.max(1,Math.floor(maxY*.45))))+'px';};
+$('yes').onclick=()=>{sceneDark=false;sceneTurn=false;bouquet=false;state.quest=2;state.memory=true;state.princess=true;$('choice').hidden=true;mode='play';keys.clear();hud();save();openMemory();};
+let memoryReturn='play';function openMemory(){memoryReturn=mode;mode='memory';keys.clear();$('memory').hidden=false}
+function blocked(x,y){return x<20||x>W-20||y<50||y>H-16||trees.some(t=>Math.abs(x-t.x)<25&&y>t.y-13&&y<t.y+15)||stones.some(t=>Math.abs(x-t.x)<22&&Math.abs(y-t.y)<13)||dist({x,y},npc)<23}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function camera(snap=false){const x=clamp(state.x-VW/2,0,W-VW),y=clamp(state.y-VH/2,0,H-VH);cam.x=snap?x:cam.x+(x-cam.x)*.14;cam.y=snap?y:cam.y+(y-cam.y)*.14}
+function update(dt){if(mode==='hugwalk'){
+const dx=npc.x-12-state.x,dy=npc.y+5-state.y,d=Math.hypot(dx,dy);
+if(d<3){state.x=npc.x-12;state.y=npc.y+5;moving=false;mode='ending';state.hugged=true;hugStart=clock;$('ending').hidden=false;save();hud();}
+else{const step=Math.min(d,130*dt);state.x+=dx/d*step;state.y+=dy/d*step;face=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');moving=true;}camera();return;
+}if(mode==='walkscene'){const dx=npc.x-state.x,dy=npc.y+48-state.y,d=Math.hypot(dx,dy);face='up';moving=true;if(d<4){moving=false;mode='play';const f=sceneDone;sceneDone=null;if(f)f();}else{const step=Math.min(d,155*dt);state.x+=dx/d*step;state.y+=dy/d*step;}camera();return;}if(mode!=='play')return;let dx=(keys.has('right')?1:0)-(keys.has('left')?1:0),dy=(keys.has('down')?1:0)-(keys.has('up')?1:0);moving=!!(dx||dy);if(moving){const len=Math.hypot(dx,dy);face=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');dx=dx/len*155*dt;dy=dy/len*155*dt;if(!blocked(state.x+dx,state.y))state.x+=dx;if(!blocked(state.x,state.y+dy))state.y+=dy;saveClock+=dt;if(saveClock>.5){save();saveClock=0}}camera()}
+const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}const rand=rng(413);
+const grass=Array.from({length:3800},()=>({x:Math.floor(rand()*W/3)*3,y:Math.floor(rand()*H/3)*3,v:rand()}));
+const wild=Array.from({length:145},()=>({x:Math.floor(rand()*W/3)*3,y:Math.floor(rand()*H/3)*3,v:rand()}));
+function bloom(x,y,kind=0){R(x,y,2,9,'#496d50');R(x-3,y+4,4,2,'#648d5a');const petal=kind===1?'#e7a5a9':kind===2?'#c3b4df':'#fff1d9';R(x-4,y-4,9,6,petal);R(x-2,y-6,5,10,petal);R(x-1,y-2,4,4,'#e7ae56')}
+function tree(t){const x=t.x,y=t.y;R(x-33,y+5,68,11,'#64865d');R(x-7,y-28,14,39,'#755449');R(x-4,y-25,5,34,'#ac7956');R(x-38,y-53,76,37,'#456c52');R(x-47,y-43,94,23,'#456c52');R(x-32,y-66,64,42,'#60875a');R(x-42,y-49,84,24,'#60875a');R(x-23,y-61,39,13,'#8ba96c');R(x-35,y-47,25,11,'#789b64');R(x+9,y-50,22,12,'#789b64');R(x-22,y-33,13,7,'#527952');R(x+13,y-30,18,6,'#527952')}
+function stone(t){const x=t.x,y=t.y;R(x-23,y,46,8,'#68835e');R(x-18,y-13,36,17,'#7c8581');R(x-12,y-19,23,9,'#a8a99b');R(x-15,y-11,13,5,'#c2baa4')}
+function person(x,y,girl,dir='down',walk=false){x=Math.round(x);y=Math.round(y);const hair=girl?'#62443d':'#302a36',skin='#e6b394',shade='#bb806e',step=walk?Math.floor(clock*9)%2:0;
+R(x-14,y-2,28,5,'#64825c');R(x-9,y-12,7,11+step*2,girl?'#303041':'#c3a982');R(x+2,y-12,7,11-step*2,girl?'#303041':'#c3a982');R(x-10,y-3+step*2,9,4,girl?'#5585b3':'#534044');R(x+2,y-3-step*2,9,4,girl?'#5585b3':'#534044');
+if(girl){R(x-11,y-28,22,19,'#262638');R(x-15,y-13,30,6,'#262638');R(x-8,y-24,3,14,'#444058');R(x+4,y-20,3,3,'#87b6d5');R(x-3,y-14,3,2,'#87b6d5')}else{R(x-11,y-27,22,15,'#ae4e56');R(x-8,y-14,16,5,'#c3a982');R(x-14,y-24,4,12,skin);R(x+10,y-24,4,12,skin)}
+R(x-14,y-43,28,19,hair);R(x-10,y-48,20,7,hair);if(girl){R(x-16,y-37,6,23,hair);R(x+10,y-37,6,23,hair);R(x-12,y-42,4,16,'#bd926b');R(x+7,y-43,3,11,'#bd926b')}else{R(x-16,y-44,8,8,hair);R(x-5,y-50,9,8,hair);R(x+7,y-46,8,8,hair)}
+if(dir!=='up'){const off=dir==='left'?-3:dir==='right'?3:0;R(x-10+off,y-37,20,13,skin);R(x-9+off,y-39,17,5,hair);R(x-8+off,y-32,5,2,hair);R(x+3+off,y-32,5,2,hair);R(x-7+off,y-30,3,3,'#302a36');R(x+4+off,y-30,3,3,'#302a36');R(x-2+off,y-25,4,2,shade)}}
+function draw(){ctx.setTransform(1,0,0,1,0,0);R(0,0,VW,VH,'#8dab73');ctx.save();ctx.translate(-Math.round(cam.x),-Math.round(cam.y));R(0,0,W,H,'#8dab73');for(const p of grass)R(p.x,p.y,3,p.v>.6?5:3,p.v>.65?'#799b66':p.v>.3?'#9ab67d':'#adc38a');for(let y=0;y<H;y+=6){const x=600+Math.sin(y/110)*70;R(x-48,y,96,6,'#bba782');R(x-39,y,78,6,'#d1ba90')}
+for(const p of wild)if(Math.abs(p.x-(600+Math.sin(p.y/110)*70))>55)bloom(p.x,p.y,Math.floor(p.v*3));
+const actors=trees.map(t=>({y:t.y,fn:()=>tree(t)})).concat(stones.map(t=>({y:t.y,fn:()=>stone(t)})));if(mode==='ending'){actors.push({y:npc.y,fn:()=>drawHug(npc.x,npc.y)});}else{actors.push({y:npc.y,fn:()=>person(npc.x,npc.y,!state.princess,sceneTurn?'up':'down')});actors.push({y:state.y,fn:()=>person(state.x,state.y,!!state.princess,face,(mode==='play'||mode==='hugwalk')&&moving)});}actors.sort((a,b)=>a.y-b.y).forEach(a=>a.fn());
+if(state.quest===1)flowers.forEach((f,i)=>{if(!state.collected.includes(i)){R(f.x-14,f.y+6,28,4,'#698b60');bloom(f.x-7,f.y-3);bloom(f.x+5,f.y-7);R(f.x-1,f.y-21,3,3,'#ffdfa1')}});
+const t=mode==='play'&&!state.princess?target():null;if(t!==null){const p=t==='npc'?npc:flowers[t];R(p.x-12,p.y-70,24,20,'#382b40');ctx.fillStyle='#ffe1ad';ctx.font='bold 14px monospace';ctx.fillText('E',p.x-4,p.y-55)}
+if(bouquet){drawBouquet(state.x+17,state.y-18)}
+if(mode==='ending')drawHearts(npc.x,npc.y);
+if(sceneDark)R(cam.x,cam.y,VW,VH,'rgba(20,16,38,0.50)');
+ctx.restore()}
+function drawBouquet(x,y){R(x-5,y-2,11,19,'#a9b88a');R(x-8,y+5,16,4,'#5594dd');R(x-11,y+3,7,8,'#5594dd');R(x+5,y+3,7,8,'#5594dd');for(let i=0;i<7;i++){const a=i*2.4;bloom(x+Math.cos(a)*10,y-10+Math.sin(a)*7,i%3)}}
+
+let hugStart=0;
+function beginHug(){
+ if(mode!=='play'||!state.princess||state.quest!==2||state.hugged)return;
+ mode='hugwalk';keys.clear();$('hug').hidden=true;$('objective').textContent='♡';
+}
+$('hug').onclick=beginHug;
+function drawHug(x,y){
+ // The boy stands behind the princess; the arms wrap around her shoulders.
+ person(x+5,y-1,false,'down');
+ person(x-10,y+5,true,'down');
+ R(x+1,y-24,8,5,'#ae4e56');R(x-3,y-21,8,5,'#ae4e56');
+ R(x-8,y-19,8,4,'#e6b394');R(x-23,y-24,5,5,'#ae4e56');
+ R(x-23,y-19,6,4,'#e6b394');
+}
+const heartPixels=['0110110','1111111','1111111','1111111','0111110','0011100','0001000'];
+function pixelHeart(x,y,scale){
+ const palette=['#ff9c75','#ff5d70','#d83964'];
+ for(let r=0;r<7;r++)for(let c=0;c<7;c++)if(heartPixels[r][c]==='1')
+ R(x+c*scale,y+r*scale,scale,scale,r<2&&c<4?palette[0]:r>4?palette[2]:palette[1]);
+ R(x+2*scale,y-scale,scale,scale,'#ffc17e');
+ R(x+5*scale,y-scale,scale,scale,'#ff855f');
+}
+function drawHearts(x,y){
+ const t=Math.max(0,clock-hugStart);
+ for(let i=0;i<9;i++){
+  const phase=(t*.24+i/9)%1;
+  const px=x-8+Math.sin(i*2.4)*22+Math.sin(phase*5+i)*9;
+  const py=y-48-phase*78;
+  const size=phase<.12||phase>.88?1:2;
+  ctx.globalAlpha=Math.min(1,phase*9,(1-phase)*6);
+  pixelHeart(px,py,size);
+  if(i%2===0){R(px+14,py-4,2,2,'#ffd28a');R(px-5,py+7,2,2,'#ffab7c');}
+ }
+ ctx.globalAlpha=1;
+}
+function loop(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;clock+=dt;update(dt);draw();requestAnimationFrame(loop)}
+const map={w:'up',a:'left',s:'down',d:'right',ArrowUp:'up',ArrowLeft:'left',ArrowDown:'down',ArrowRight:'right'};
+window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(map[k]&&mode==='play'){e.preventDefault();keys.add(map[k])}if(e.repeat)return;if(k==='e'&&mode==='play')interact();if(k==='Enter'&&mode==='dialog'){e.preventDefault();advance()}if(k==='Escape'&&mode==='play')menu()});window.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(map[k])keys.delete(map[k])});window.addEventListener('blur',()=>{keys.clear();if(mode==='play')save()});document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();if(mode==='play')save()}});
+document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='play')return;b.setPointerCapture(e.pointerId);keys.add(b.dataset.dir)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.dir))});
+$('new').onclick=()=>{if(load()&&!confirm('داستان از ابتدا شروع شود؟'))return;start(fresh());speak([['پسرک','ازم ناراحته خیلیییی...'],['پسرک','نباید بذارم اینطوری بمونه، بذار باهاش حرف بزنم.']],walkToPrincess)};$('resume').onclick=()=>{const s=load();if(s)start(s)};$('pause').onclick=menu;$('next').onclick=advance;$('action').onclick=interact;$('help').onclick=()=>{$('helpbox').hidden=false};$('closeHelp').onclick=()=>{$('helpbox').hidden=true};$('album').onclick=()=>{if((mode==='play'||mode==='ending')&&state.memory)openMemory();else if(mode==='menu'&&load()?.memory){mode='menuMemory';$('memory').hidden=false}};$('closeMemory').onclick=()=>{$('memory').hidden=true;if(mode==='memory'){mode=memoryReturn;hud();}else menu()};
+state=load()||fresh();camera(true);menu();requestAnimationFrame(loop);
+
+</script></body></html>
